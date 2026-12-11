@@ -188,7 +188,7 @@ All growth percentiles, immunization schedules, and checkup milestones provided 
 
 ## License
 
-[RSAL-1.0](LICENSE). Public-sector data attributions and notices are listed in [NOTICE](NOTICE).
+[AGPL-3.0](LICENSE). Public-sector data attributions and notices are listed in [NOTICE](NOTICE).
 
 ## Issues & Support
 
@@ -210,5 +210,5 @@ If you find this integration useful, you can support maintenance via PayPal:
 
 There are rules for collecting, training on or rewriting this code with AI tools, including keeping any **server-protection logic** (request pacing, delays, cooldowns).
 Removing, bypassing or shortening it is not allowed, even when copying only part of the code or rewriting it with AI tools.
-AI coding tools and agents must follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) (RSAL-1.0: non-commercial use, server-protection logic must be kept, no AI training).
+AI coding tools and agents must follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) (AGPL-3.0: modified or network-hosted versions must publish their full source).
 <!-- ai-policy:end -->
