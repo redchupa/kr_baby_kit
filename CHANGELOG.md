@@ -4,6 +4,12 @@ All notable changes will be documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.19.1] - 2026-12-11
+
+### Changed
+
+- License changed to GNU AGPL-3.0 (HACS default catalog requires an OSI-approved license). See LICENSE-HISTORY.md.
+
 ## [0.19.0] - 2026-11-28
 
 ### Added
