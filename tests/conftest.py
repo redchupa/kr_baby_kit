@@ -45,6 +45,7 @@ else:
         assert spec.loader is not None
         spec.loader.exec_module(module)
 
+    _load("custom_components.kr_baby_kit.const", COMPONENT_DIR / "const.py")
     _load("custom_components.kr_baby_kit.growth", COMPONENT_DIR / "growth.py")
     _load("custom_components.kr_baby_kit.schedule", COMPONENT_DIR / "schedule.py")
     _load("custom_components.kr_baby_kit.care_tuition", COMPONENT_DIR / "care_tuition.py")
