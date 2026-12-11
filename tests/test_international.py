@@ -1,6 +1,7 @@
 """Tests for international (WHO) profile, English summaries, and translation parity."""
 from __future__ import annotations
 
+import importlib.util
 import json
 from datetime import date
 from pathlib import Path
@@ -20,6 +21,13 @@ from custom_components.kr_baby_kit.schedule import (
     project_checkup_events,
     project_oral_checkup_events,
     project_vaccine_events,
+)
+
+# Tests that import HA-dependent modules (number, sensor, coordinator, ...) run
+# only where homeassistant is installed (the integration CI job).
+requires_ha = pytest.mark.skipif(
+    importlib.util.find_spec("homeassistant") is None,
+    reason="needs homeassistant (runs in the integration job)",
 )
 
 _COMP_DIR = (
@@ -119,6 +127,7 @@ def test_translation_files_have_identical_key_structure():
         assert _key_tree(data) == expected_tree, f"key tree mismatch in {lang}.json"
 
 
+@requires_ha
 def test_number_entity_defaults_to_age_median_when_no_records():
     from types import SimpleNamespace
     from custom_components.kr_baby_kit.number import MeasurementNumber
@@ -150,6 +159,7 @@ def test_number_entity_defaults_to_age_median_when_no_records():
         assert ent_h.extra_state_attributes["measured_at"] == "2026-11-25"
 
 
+@requires_ha
 def test_default_birthdate_and_panel_assets():
     from types import SimpleNamespace
     from custom_components.kr_baby_kit.const import DEFAULT_BIRTHDATE
@@ -211,6 +221,7 @@ def test_default_birthdate_and_panel_assets():
     assert len(serialized["weekly_care"]) == 7
 
 
+@requires_ha
 def test_concern_binary_sensors_stay_available_without_measurements():
     from types import SimpleNamespace
     from custom_components.kr_baby_kit.binary_sensor import (
@@ -236,6 +247,7 @@ def test_concern_binary_sensors_stay_available_without_measurements():
         assert attrs["summary_ko"] and attrs["summary_en"]
 
 
+@requires_ha
 def test_today_summary_and_photo_decoder():
     import base64
     from custom_components.kr_baby_kit.storage import _decode_data_url
@@ -268,6 +280,7 @@ def test_today_summary_and_photo_decoder():
         _decode_data_url("data:text/plain;base64,aGVsbG8=")
 
 
+@requires_ha
 def test_lms_inverse_curve_series_and_weekly_care():
     from custom_components.kr_baby_kit.coordinator import compute_weekly_care
 
@@ -298,6 +311,7 @@ def test_lms_inverse_curve_series_and_weekly_care():
     assert day_23["sleep_min"] == 120.0
 
 
+@requires_ha
 def test_authenticated_media_url_helpers_and_care_sensors():
     from types import SimpleNamespace
     from custom_components.kr_baby_kit.media_view import (
@@ -369,6 +383,7 @@ def test_authenticated_media_url_helpers_and_care_sensors():
     assert s_timers.extra_state_attributes["running_kinds"] == ["sleep"]
 
 
+@requires_ha
 def test_last_care_timestamp_sensors_and_care_service_names():
     from types import SimpleNamespace
     from custom_components.kr_baby_kit.coordinator import compute_last_care_events

@@ -45,7 +45,7 @@ jobs:
         # deps. Treat that as success.
         run: |
           set +e
-          python -m pytest tests/integration -q
+          python -m pytest tests/integration tests/test_international.py -q
           rc=$?
           if [ "$rc" -eq 5 ]; then
             echo "::notice::Integration suite skipped (no conversation deps)."

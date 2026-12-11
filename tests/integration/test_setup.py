@@ -371,7 +371,8 @@ async def test_record_measurement_defaults_to_today(hass: HomeAssistant) -> None
         blocking=True,
         return_response=True,
     )
-    assert resp["record"]["date"] == datetime.now(TZ_ASIA_SEOUL).date().isoformat()
+    # The service uses HA's configured time zone (dt_util.now()), not a fixed KST.
+    assert resp["record"]["date"] == dt_util.now().date().isoformat()
 
 
 async def test_number_out_of_range_raises_ha_error(hass: HomeAssistant) -> None:
@@ -438,6 +439,7 @@ async def test_options_flow_rejects_future_birthdate(hass: HomeAssistant) -> Non
 
 
 async def test_calendar_lists_past_and_completed_events(hass: HomeAssistant) -> None:
+    hass.config.language = "ko"  # Korean summaries (✅, 기간 지남)
     await _setup(hass, _mock_entry())
     await hass.services.async_call(
         DOMAIN,
@@ -513,6 +515,7 @@ async def test_next_oral_checkup_shown_beyond_one_year(hass: HomeAssistant) -> N
 
 
 async def test_single_dose_vaccine_has_no_dose_suffix(hass: HomeAssistant) -> None:
+    hass.config.language = "ko"  # Korean dose suffix "(1차)"
     await _setup(hass, _young_entry())
     cal_id = _entity_id(hass, f"{DOMAIN}_{YOUNG_ID}_immunization_calendar")
     today = datetime.now(TZ_ASIA_SEOUL)
