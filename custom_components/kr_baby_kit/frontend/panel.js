@@ -1,21 +1,21 @@
 /* Home Assistant Sidebar Panel for Baby Kit (kr_baby_kit) */
-import { THEMES, getThemeCss } from "./themes.js?v=0.19.0";
+import { THEMES, getThemeCss } from "./themes.js?v=0.19.1";
 import {
   CARD_STYLES,
   ICONS,
   cardStyleCss,
   renderPercentileGauge,
   renderSparkline,
-} from "./cards.js?v=0.19.0";
+} from "./cards.js?v=0.19.1";
 import {
   renderGrowthCurveChart,
   renderWeeklyCareChart,
-} from "./charts.js?v=0.19.0";
+} from "./charts.js?v=0.19.1";
 import {
   AUTOMATION_RECIPES,
   LAYOUT_MODES,
   renderAutomationsSection,
-} from "./automations.js?v=0.19.0";
+} from "./automations.js?v=0.19.1";
 import {
   LANGUAGES,
   VALID_LANG_PREFS,
@@ -24,7 +24,7 @@ import {
   getLangMeta,
   getStrings,
   resolveLang,
-} from "./i18n.js?v=0.19.0";
+} from "./i18n.js?v=0.19.1";
 
 const PREFS_KEY = "kr_baby_kit_panel_prefs_v4";
 
