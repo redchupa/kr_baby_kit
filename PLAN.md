@@ -140,12 +140,15 @@ kr_baby_kit/
 - 확정: `kr_baby_kit`. 폴더명·GitHub 레포명·HA domain 모두 동일.
 
 ### 후원 메타
-- HA device entry에 후원 메타:
+- 후원 정보(가린 실명·토스 계좌·PayPal)는 README의 "후원" 섹션에만 둔다.
+- HA 기기 정보(device entry)에는 넣지 않는다. 평범한 값만:
   ```python
-  manufacturer="우*만",
-  model="토스 1000-1261-7813",
-  sw_version="커피 한잔은 사랑입니다",
+  identifiers={(DOMAIN, f"child_{child_id}")},  # 바꾸지 않는다 — 바꾸면 기기가 새로 생긴다
+  manufacturer="Baby Kit",   # 프로젝트 이름 (const.DEVICE_MANUFACTURER)
+  model="Child",             # 기기가 나타내는 것 (const.DEVICE_MODEL)
+  sw_version="<manifest.json version>",  # async_setup_entry가 device.set_sw_version()으로 넣음
   ```
+- 이유: HACS 기본 저장소 검토가 기기 정보의 후원 정보를 막았다(hacs/default PR 16249, 2026-12-18). 2026-12-19 사용자 결정, v0.19.2에서 바꿈.
 
 ## 8. 본인 자산 참조 (재활용 가능 경로)
 

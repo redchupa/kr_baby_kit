@@ -56,11 +56,11 @@ MEASUREMENT_KINDS = [
 # state (월령, 이번 달 일정) flip right at the day boundary.
 UPDATE_INTERVAL = timedelta(hours=1)
 
-# Donation meta — intentionally surfaced on every device entry.
-# Original family/household identifiers must NOT appear anywhere else.
-DONATION_MANUFACTURER = "커피 한잔은 사랑입니다☕"
-DONATION_MODEL = "KR_BABY_KIT"
-DONATION_SW_VERSION = "토스 1000-1261-7813 우*만"
+# Device registry entries describe the integration plainly: the project's
+# name, the kind of device, and the integration's version as sw_version
+# (device.py). Sponsor links belong in the README only (HACS review).
+DEVICE_MANUFACTURER = "Baby Kit"
+DEVICE_MODEL = "Child"
 
 # Attribution strings surfaced on entities/devices
 ATTRIBUTION = (

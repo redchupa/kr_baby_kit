@@ -4,6 +4,12 @@ All notable changes will be documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [SemVer](https://semver.org/).
 
+## [0.19.2] - 2026-12-19
+
+### Changed
+
+- **Plain device details**: the child's device now shows `Baby Kit` as manufacturer, `Child` as model and the integration's version as software version. It no longer carries sponsor details (HACS review); those stay in the README's sponsor section. The device keeps its identifier, so existing devices are updated in place at the next start — no new device, entities and automations unchanged.
+
 ## [0.19.1] - 2026-12-11
 
 ### Changed

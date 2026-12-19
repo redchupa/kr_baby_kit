@@ -4,6 +4,7 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.loader import async_get_integration
 
 from .const import (
     CONF_CHILD_ID,
@@ -13,6 +14,7 @@ from .const import (
     LOGGER,  # noqa: F401  (LOGGER re-exported)
     PROFILE_KR,
 )
+from .device import set_sw_version
 from .llm_api import async_cleanup_llm_api, async_setup_llm_api
 from .media_view import async_register_media_view
 from .panel import async_register_panel, async_unregister_panel
@@ -69,6 +71,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "coordinator": coordinator,
         "unregister_llm": unregister_llm,
     }
+
+    # The child's device shows the integration's version (device.py).
+    integration = await async_get_integration(hass, DOMAIN)
+    set_sw_version(str(integration.version or "0"))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     async_register_services(hass)
